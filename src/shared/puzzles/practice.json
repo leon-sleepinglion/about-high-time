@@ -3,6 +3,7 @@
   "title": "Practice",
   "heading": "Three guests. One driver.",
   "names": ["Alice", "Bob", "Charlie"],
+  "avatars": ["female-bun", "male-glasses", "male-quiff"],
   "rideTimes": [1, 1, 1],
   "drivers": [0],
   "pairingRules": [

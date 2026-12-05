@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <path fill="#4d676c" d="M15 78 Q18 62 31 62 H49 Q62 63 66 78Z"/>
+  <path fill="#cf9873" d="M34 51H46V62Q40 71 34 62Z"/>
+  <circle fill="#cf9873" cx="21" cy="38" r="4"/>
+  <circle fill="#cf9873" cx="59" cy="38" r="4"/>
+  <path fill="#cf9873" d="M21 37Q20 15 40 15Q61 15 60 37Q59 58 40 59Q22 57 21 37Z"/>
+  <path fill="#243e46" d="M19 32Q19 10 40 10Q62 11 61 33L54 25Q40 28 27 24Z"/>
+  <path fill="#243e46" d="M21 38Q25 48 35 47Q40 44 45 47Q55 47 60 38Q61 61 40 64Q21 61 21 38Z"/>
+  <circle fill="#243e46" cx="31" cy="38" r="2.2"/>
+  <circle fill="#243e46" cx="49" cy="38" r="2.2"/>
+  <path fill="#cf9873" d="M34 46Q40 49 47 45Q43 55 36 50Z"/>
+</svg>

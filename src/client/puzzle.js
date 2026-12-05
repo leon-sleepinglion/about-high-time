@@ -1,7 +1,7 @@
 import { puzzles, stageIds, violatedRules, pairingViolationAt, finishScore } from '../shared/rides';
 import { scoreText } from '../shared/stages';
 import { context, canRunAsUser, showLoginPrompt } from '@devvit/web/client';
-import { drawMap, portrait } from './art.js';
+import { drawMap } from './art.js';
 'use strict';
 const el=id=>document.getElementById(id);
 el('puzzle').replaceChildren(...puzzles.map((stage,index)=>new Option(stage.title,String(index))));
@@ -13,11 +13,10 @@ el('puzzle').value=String(fixedIndex>=0?fixedIndex:round<0?stageIds.indexOf('six
 let puzzle,names;
 const stations=['Valley','Summit'];
 drawMap();
-const faces=Array.from({length:Math.max(...puzzles.map(stage=>stage.names.length))},(_,i)=>portrait(i));
 let stops,car,aboard,minutes,history;
 let hasBoarded=false;
 let resultId;
-const face=i=>'<img alt="" src="'+faces[i]+'">';
+const face=i=>'<img alt="" src="./avatars/'+puzzle.avatars[i]+'.svg">';
 function resetGame(){
   resultId=crypto.randomUUID();
   el('personal-best').textContent='';

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <circle cx="22" cy="32" r="12" fill="#243e46"/>
+  <circle cx="26" cy="19" r="11" fill="#243e46"/>
+  <circle cx="40" cy="15" r="13" fill="#243e46"/>
+  <circle cx="53" cy="21" r="12" fill="#243e46"/>
+  <circle cx="58" cy="34" r="12" fill="#243e46"/>
+  <circle cx="53" cy="43" r="10" fill="#243e46"/>
+  <circle cx="26" cy="44" r="11" fill="#243e46"/>
+  <path d="M15 78 Q18 63 30 62 H50 Q64 64 66 78Z" fill="#58787a"/>
+  <rect x="34" y="49" width="12" height="18" rx="6" fill="#bf896a"/>
+  <circle cx="21" cy="38" r="4" fill="#bf896a"/>
+  <circle cx="59" cy="38" r="4" fill="#bf896a"/>
+  <rect x="21" y="16" width="38" height="42" rx="18" fill="#bf896a"/>
+  <path d="M19 29 Q39 15 60 26 L59 30 Q38 22 21 35Z" fill="#e49768"/>
+  <path d="M23 29 Q41 20 58 27 Q47 33 41 29 Q36 35 31 31 Q26 35 23 33Z" fill="#243e46"/>
+  <circle cx="31" cy="38" r="2.3" fill="#243e46"/>
+  <circle cx="48" cy="38" r="2.3" fill="#243e46"/>
+  <path d="M31 44 Q39 47 49 43 Q46 53 38 52 Q34 51 31 44Z" fill="#243e46"/>
+</svg>

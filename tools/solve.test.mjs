@@ -87,3 +87,14 @@ test('legacy files still solve and malformed entries in a rule list fail validat
     /distinct/
   );
 });
+
+test('every guest has a portrait in the reusable avatar library', async () => {
+  const files = await readdir(new URL('../public/avatars/', import.meta.url));
+  for (const group of ['male', 'female']) {
+    assert.equal(files.filter(file => file.startsWith(group + '-') && file.endsWith('.svg')).length, 6);
+  }
+  for (const puzzle of puzzles) {
+    assert.equal(puzzle.avatars.length, puzzle.names.length, puzzle.id);
+    for (const avatar of puzzle.avatars) assert.ok(files.includes(avatar + '.svg'), avatar);
+  }
+});

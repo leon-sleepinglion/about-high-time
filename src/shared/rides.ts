@@ -10,6 +10,7 @@ type Puzzle = {
   title: string;
   heading: string;
   names: string[];
+  avatars: string[];
   rideTimes: number[];
   drivers: number[];
   pairingRules: PairingRule[];

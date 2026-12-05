@@ -40,14 +40,3 @@ export function drawMap(){
   polygon(g,[[16,24],[82,24],[87,37],[84,69],[74,76],[24,76],[14,67],[12,38]],'#e16e44');
   rect(g,18,32,29,24,'#d4e2db');rect(g,53,32,27,24,'#d4e2db');rect(g,20,64,59,3,'#f7cb9a');
 }
-export function portrait(i){
-  const canvas=document.createElement('canvas');canvas.width=96;canvas.height=104;
-  const c=canvas.getContext('2d');c.scale(2,2);
-  const coat=['#2c6e70','#d96c41','#546a98','#836181','#6e7842','#946037'][i],skin=['#b77853','#f1bb91','#9b644a'][i%3];
-  polygon(c,[[2,51],[4,40],[14,33],[34,33],[44,40],[47,51]],coat);
-  if(i){polygon(c,[[12,36],[17,35],[24,40],[31,35],[36,37],[32,51],[15,51]],'#f4dcaa');c.fillStyle=ink;c.textAlign='center';c.font='bold 11px monospace';c.fillText(String.fromCharCode(65+i),24,49)}
-  disc(c,24,23,13,skin);rect(c,11,18,26,5,ink);rect(c,14,20,21,6,'#45616c');rect(c,16,20,6,2,'#b6d9d4');
-  disc(c,24,16,13,coat);rect(c,9,15,30,5,i?'#e8dfc9':ink);
-  if(i)rect(c,23,4,3,11,'#f8dfac');else disc(c,24,3,3,'#eaa14f');
-  line(c,21,30,26,31,ink,1);return canvas.toDataURL();
-}

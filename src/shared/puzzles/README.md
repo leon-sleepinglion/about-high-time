@@ -8,6 +8,7 @@ Each JSON file defines one puzzle. Use its `id` as the filename, for example `cl
 | `title` | Puzzle name used in the moderator menu and the Reddit post title. |
 | `heading` | Short headline on the puzzle’s start screen. |
 | `names` | Guest names in board order. The first guest has index 0, the second has index 1, and so on. |
+| `avatars` | One portrait ID per guest in `names` order. Pick the intended male or female portrait explicitly, including for names such as Alex or Charlie. IDs are filenames without `.svg` in [the avatar library](../../../public/avatars/). Reuse them across puzzles. |
 | `rideTimes` | One positive whole number per guest, in the same order as `names`. Each ride costs the longest time among its riders, in minutes. |
 | `drivers` | Indices of guests who can drive. Each ride needs at least one of them aboard. |
 | `pairingRules` | List of independent rules. Each applies in the car and at both stations. Use `[]` for no pairing rules. |

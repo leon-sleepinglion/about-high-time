@@ -3,6 +3,7 @@
   "title": "Four-guest classic",
   "heading": "Four guests. One driver.",
   "names": ["Alice", "Bob", "Charlie", "Daisy"],
+  "avatars": ["female-bun", "male-glasses", "male-quiff", "female-braids"],
   "rideTimes": [1, 1, 1, 1],
   "drivers": [0],
   "pairingRules": [

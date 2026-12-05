@@ -3,6 +3,7 @@
   "title": "Six guests + pairing rule",
   "heading": "Six guests. One pairing rule.",
   "names": ["Alex", "Ben", "Chloe", "Dana", "Eva", "Felix"],
+  "avatars": ["male-beanie", "male-cap", "female-curls", "female-hood", "female-bob", "male-brim"],
   "rideTimes": [1, 2, 3, 4, 6, 8],
   "drivers": [0, 1, 5],
   "pairingRules": [

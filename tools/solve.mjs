@@ -18,6 +18,7 @@ function validate(puzzle) {
         'par',
         'id',
         'names',
+        'avatars',
         'title',
         'heading',
       ].includes(key)
