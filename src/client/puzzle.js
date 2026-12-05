@@ -1,4 +1,4 @@
-import { puzzles, stageIds, conflictAt } from '../shared/rides';
+import { puzzles, stageIds, conflictAt, finishScore } from '../shared/rides';
 import { scoreText } from '../shared/stages';
 import { context, canRunAsUser, showLoginPrompt } from '@devvit/web/client';
 import { drawMap, portrait } from './art.js';
@@ -243,8 +243,26 @@ function undo(){
 }
 el('puzzle').onchange=resetGame;
 el('undo').onclick=undo;el('reset').onclick=resetGame;
-el('replay').onclick=()=>{resetGame();document.querySelector('[data-person]').focus()};
+el('replay').onclick=()=>{try{localStorage.removeItem(loginResultKey)}catch{} resetGame();document.querySelector('[data-person]').focus()};
+const loginResultKey='lift-login-finish:'+context?.postId;
 resetGame();
+// Reddit can recreate the expanded view after sign-in. Restore only a verified finish.
+if(context?.postId){
+  try{
+    const saved=JSON.parse(localStorage.getItem(loginResultKey));
+    const total=saved && finishScore(saved.stageId,saved.moves);
+    const index=saved ? stageIds.indexOf(saved.stageId) : -1;
+    if(typeof total==='number' && Date.now()-saved.time<3600000 &&
+       (fixedIndex<0||fixedIndex===index)){
+      el('puzzle').value=String(index);
+      resetGame();
+      history=saved.moves.map(riders=>({riders}));
+      minutes=total;car=1;stops=names.map(()=>1);resultId=saved.id;
+      render();
+    }
+    if(context.userId)localStorage.removeItem(loginResultKey);
+  }catch{ /* Storage can be unavailable in embedded views. */ }
+}
 
 document.addEventListener('pointerdown',event=>{
   if(!el('settings').contains(event.target))el('settings').open=false;
@@ -263,7 +281,13 @@ function updateCommentDestination(){
 }
 el('share-note').oninput=updateCommentDestination;
 el('open-share').onclick=()=>{
-  if(!context?.userId){showLoginPrompt();return}
+  if(!context?.userId){
+    try{
+      localStorage.setItem(loginResultKey,JSON.stringify({stageId:stageIds[puzzles.indexOf(puzzle)],moves:history.map(trip=>trip.riders),time:Date.now(),id:resultId}));
+    }catch{ /* Sign-in is still available if storage is disabled. */ }
+    showLoginPrompt();
+    return;
+  }
   el('share-preview').textContent=scoreText(stageIds[puzzles.indexOf(puzzle)],minutes);
   updateCommentDestination();
   el('share-form').hidden=false;
