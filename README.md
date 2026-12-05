@@ -37,14 +37,14 @@ To check a new puzzle, save JSON like this to a file and run `npm run solve -- .
 {
   "times": [1, 2, 4, 6],
   "drivers": [0, 1],
-  "conflict": { "pair": [1, 2], "guard": 0 }
+  "conflict": [{ "pair": [1, 2], "guard": 0 }]
 }
 ```
 
 Guests start in the valley. Guest indices 0, 1, 2 correspond to A, B, C on the board.
 Each ride needs a driver and holds one or two guests. Its cost is the slower guest's time.
-Omit `conflict` if guests can mix freely. The example requires A whenever B and C are together.
-Adding `"other": 3` to that conflict also requires A whenever B and D are together.
+Use `"conflict": []` if guests can mix freely. The example requires A whenever B and C are together.
+Adding `{ "pair": [1, 3], "guard": 0 }` to the list also requires A whenever B and D are together.
 The solver calculates the minimum independently of any supplied `par`.
 Exit codes are 0 for a solution, 1 for an unsolvable puzzle and 2 for invalid input.
 

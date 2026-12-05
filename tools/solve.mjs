@@ -43,10 +43,16 @@ function validate(puzzle) {
     new Set(drivers).size !== drivers.length
   )
     throw new Error('drivers must contain distinct zero-based guest indices.');
-  if (conflict != null) {
+  const legacy = conflict != null && !Array.isArray(conflict);
+  const rules = legacy ? [conflict] : (conflict ?? []);
+  const normalized = [];
+  for (const conflict of rules) {
     if (
+      !conflict ||
       typeof conflict !== 'object' ||
-      Object.keys(conflict).some((k) => !['pair', 'guard', 'other'].includes(k))
+      Object.keys(conflict).some(
+        (k) => !(k === 'pair' || k === 'guard' || (legacy && k === 'other'))
+      )
     )
       throw new Error('Unknown conflict format.');
     if (!Array.isArray(conflict.pair) || conflict.pair.length !== 2)
@@ -57,7 +63,14 @@ function validate(puzzle) {
       throw new Error(
         'The pair, guard and optional other guest must be distinct valid indices.'
       );
+    normalized.push({ pair: conflict.pair, guard: conflict.guard });
+    if ('other' in conflict)
+      normalized.push({
+        pair: [conflict.pair[0], conflict.other],
+        guard: conflict.guard,
+      });
   }
+  return { ...puzzle, conflict: normalized };
 }
 
 // Keep the cheapest pending arrival at the root of a binary heap.
@@ -98,7 +111,7 @@ class Frontier {
 }
 
 export function solve(puzzle) {
-  validate(puzzle);
+  puzzle = validate(puzzle);
   const initial = {
     stops: puzzle.times.map(() => 0),
     car: 0,

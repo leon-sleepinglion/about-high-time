@@ -10,13 +10,12 @@ Each JSON file defines one puzzle. Use its `id` as the filename, for example `cl
 | `names` | Guest names in board order. The first guest has index 0, the second has index 1, and so on. |
 | `times` | One positive whole number per guest, in the same order as `names`. Each ride costs the longest time among its riders, in minutes. |
 | `drivers` | Indices of guests who can drive. Each ride needs at least one of them aboard. |
-| `conflict` | A guide rule that applies in the car and at both stations. Use `null` for a puzzle with no guide rule. |
-| `conflict.pair` | Two guest indices. These guests can be together only when their guide is present. |
-| `conflict.guard` | Index of the guest who acts as the guide. |
-| `conflict.other` | Optional guest index. This guest and the **first** guest in `pair` also need the guide when together. |
+| `conflict` | List of independent rules. Each applies in the car and at both stations. Use `[]` for no guide rules. |
+| `conflict[].pair` | Two distinct guest indices. The pair needs its guide whenever together. |
+| `conflict[].guard` | Guide for this pair. Each rule can have a different guide. |
 | `par` | Fastest possible total time in minutes. Use the local solver to calculate it. |
 
-In the four-guest classic, `pair: [2, 1]`, `other: 3`, and `guard: 0` mean Charlie needs Alice when with Bob or Daisy. Bob and Daisy can stay together on their own. [See the puzzle file](./classic-four-v1.json).
+In the four-guest classic, the pairs `[1, 2]` and `[2, 3]` both have guide `0`. This means Charlie needs Alice when with Bob or Daisy. Bob and Daisy can stay together on their own. [See the puzzle file](./classic-four-v1.json).
 
 To check a puzzle, run the solver from the project root:
 

@@ -5,10 +5,15 @@
   "names": ["Alice", "Bob", "Charlie", "Daisy"],
   "times": [1, 1, 1, 1],
   "drivers": [0],
-  "conflict": {
-    "pair": [2, 1],
-    "other": 3,
-    "guard": 0
-  },
+  "conflict": [
+    {
+      "pair": [1, 2],
+      "guard": 0
+    },
+    {
+      "pair": [2, 3],
+      "guard": 0
+    }
+  ],
   "par": 7
 }

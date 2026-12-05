@@ -1,4 +1,4 @@
-import { puzzles, stageIds, conflictAt, finishScore } from '../shared/rides';
+import { puzzles, stageIds, violatedRules, conflictAt, finishScore } from '../shared/rides';
 import { scoreText } from '../shared/stages';
 import { context, canRunAsUser, showLoginPrompt } from '@devvit/web/client';
 import { drawMap, portrait } from './art.js';
@@ -124,8 +124,8 @@ function render(message='',focusId=null,arrivals=[]){
     el('status').textContent=el('arrival').textContent+'. '+score+'. '+el('finish').textContent;
     return;
   }
-  const rule=puzzle.conflict;
-  el('guide-rules').hidden=!rule;
+  const rules=puzzle.conflict;
+  el('guide-rules').hidden=!rules.length;
   el('platform').textContent=stations[car]+' platform';el('metrics').textContent=score;
   el('objective').style.visibility=history.length?'hidden':'visible';
   el('progress').hidden=!history.length;
@@ -134,7 +134,8 @@ function render(message='',focusId=null,arrivals=[]){
   el('platform-board').dataset.station=stations[car].toLowerCase();
   el('reset').hidden=!history.length;
   const missing=driver()===undefined;
-  const conflict=conflictLocation();
+  const violations=violatedRules(puzzle,stops,car,aboard);
+  const conflict=violations.length>0;
   el('driver-state').textContent=missing&&aboard.length&&!conflict?'× Driver needed':'';
   const ride='Ride '+(car?'down':'up')+(aboard.length?' · '+tripTime()+' min':'');
   el('depart').disabled=missing||Boolean(conflict);
@@ -176,38 +177,30 @@ function render(message='',focusId=null,arrivals=[]){
   }
   const showConflict=Boolean(conflict)&&options.length===0;
   const places={car:'in the car',platform:'at the '+stations[car].toLowerCase(),destination:'at the '+stations[1-car].toLowerCase()};
-  const groupAtConflict=conflict==='car'?aboard:stops.flatMap((stop,i)=>{
-    if(conflict==='platform')return stop===car&&!aboard.includes(i)?[i]:[];
-    return stop!==car||aboard.includes(i)?[i]:[];
+  const rows=rules.map(rule=>{
+    const active=violations.some(v=>v.rule===rule);
+    const row=document.createElement('li');
+    const mark=document.createElement('span');
+    mark.setAttribute('aria-hidden','true');
+    mark.textContent=showConflict&&active?'×':'•';
+    row.classList.toggle('blocked',showConflict&&active);
+    row.classList.toggle('required-rule',companionRequired&&active);
+    row.append(mark,rule.pair.map(i=>names[i]).join(' and ')+' can’t be together without '+names[rule.guard]+'.');
+    return row;
   });
-  const affected=rule?[rule.pair[0],...([rule.pair[1],rule.other].filter(i=>groupAtConflict.includes(i)))]:[];
-  if(rule){
-    const [middle,first]=rule.pair;
-    const pairs=rule.other===undefined?[rule.pair]:[[first,middle],[middle,rule.other]];
-    const rows=pairs.map(pair=>{
-      const row=document.createElement('li');
-      const blocked=showConflict&&pair.every(i=>affected.includes(i));
-      const mark=document.createElement('span');
-      mark.setAttribute('aria-hidden','true');
-      mark.textContent=blocked?'×':'•';
-      row.classList.toggle('blocked',blocked);
-      row.classList.toggle('required-rule',companionRequired&&pair.every(i=>affected.includes(i)));
-      row.append(mark,pair.map(i=>names[i]).join(' and ')+' can’t be together without '+names[rule.guard]+'.');
-      return row;
-    });
-    el('guide-rules').replaceChildren(...rows);
-  }
-  let warning='';
+  el('guide-rules').replaceChildren(...rows);
+  const platformWarnings=[],carWarnings=[];
   if(showConflict){
-    const companions=affected.slice(1).map(i=>names[i]).join(' or ');
-    warning=names[affected[0]]+' can’t be with '+companions+' '+places[conflict]+' without '+names[rule.guard]+'.';
+    for(const {rule,place} of violations){
+      const message=rule.pair.map(i=>names[i]).join(' and ')+' can’t be together '+places[place]+' without '+names[rule.guard]+'.';
+      (place==='platform'?platformWarnings:carWarnings).push(message);
+      const group=el(place==='platform'?'people':'seats');
+      for(const i of rule.pair)group.querySelector('[data-person="'+i+'"]')?.classList.add('risk');
+    }
   }
-  el('platform-warning').textContent=conflict==='platform'?warning:'';
-  el('car-warning').textContent=conflict==='platform'?'':warning;
-  if(showConflict){
-    const group=el(conflict==='platform'?'people':'seats');
-    for(const i of affected)group.querySelector('[data-person="'+i+'"]')?.classList.add('risk');
-  }
+  el('platform-warning').textContent=platformWarnings.join(' ');
+  el('car-warning').textContent=carWarnings.join(' ');
+  const warning=[...platformWarnings,...carWarnings].join(' ');
   el('feedback').textContent=message;
   if(focusId!==null)document.querySelector('[data-person="'+focusId+'"]').focus({preventScroll:true});
   el('status').textContent=[message||stations[car]+' platform.',score,aboard.length?'In car: '+aboard.map(i=>names[i]).join(' and ')+'.':'Car empty.',warning,hints.length?'Board '+hints.map(i=>names[i]).join(' or ')+' to complete the ride.':'',el('driver-state').textContent,ride].filter(Boolean).join(' ');
