@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About High Time · Practice lift</title>
+<link rel="stylesheet" href="./game.css">
+<main class="play-screen">
+<div class="route-panel"><details id="settings"><summary aria-label="Game options">•••</summary><div class="options"><select id="puzzle" class="tag" aria-label="Choose practice puzzle"><option value="0">3 guests</option><option value="1">6 guests</option><option value="2">6 + guide</option><option value="3">4 guests · classic</option></select><button id="reset" class="action">Restart puzzle</button></div></details>
+<div class="map" id="map" role="img" aria-label="Cable car route">
+  <div class="route" aria-hidden="true"><canvas id="scenery" width="1440" height="412"></canvas>
+    <div id="lift"><canvas id="cabin" width="100" height="96"></canvas><span id="riders"></span></div>
+  </div>
+  <div class="station valley"><b>Valley</b><span class="guest-letters" id="valley-guests"></span></div>
+  <div class="station summit"><b>Summit</b><span class="guest-letters" id="summit-guests"></span></div>
+</div></div>
+<section class="controls">
+<div id="game"><div class="brief"><h2 class="goal"><span id="objective">Get everyone up in the shortest time.</span><span id="progress" hidden></span></h2><span class="metrics" id="metrics"></span></div>
+<ul id="guide-rules" aria-label="Pairing rules" hidden></ul>
+<section class="board" id="platform-board"><div class="row"><h3 class="label" id="platform"></h3><details id="pace-help"><summary aria-label="How ride time works"><i class="clock" aria-hidden="true"></i> Pace ⓘ</summary><p>Each guest has a ride time. The slower guest sets the time for both.</p></details></div><div class="people" id="people"></div><div class="hint" id="platform-warning"></div></section>
+<section class="board"><div class="row"><h3 class="label">Cable car</h3></div><div class="seats" id="seats"></div><div class="hint" id="car-warning"></div><div class="hint" id="driver-state"></div>
+<div class="actions"><button class="action primary" id="depart"></button><button class="action" id="undo">Undo</button></div></section><p id="feedback"></p></div>
+<section class="result" id="result" hidden><small id="arrival"></small>
+  <div class="ticket-body"><span class="finish-symbol" aria-hidden="true"></span><h2 tabindex="-1" id="finish"></h2><p id="score"></p><button class="action primary" id="replay"></button>
+    <button class="action" id="open-share">Share score</button>
+    <div id="share-form" hidden><p id="share-preview" tabindex="-1"></p>
+      <label for="share-note">Add a comment (optional)</label><textarea id="share-note" maxlength="400" rows="2" aria-describedby="share-destination"></textarea>
+      <p id="share-destination"></p>
+      <button class="action" id="post-score">Post comment</button> <button class="action" id="cancel-share">Cancel</button>
+    </div><div role="status" id="share-status"></div></div>
+</section>
+</section><div class="sr" role="status" id="status"></div></main>
+<script type="module" src="./puzzle.js"></script>
+</html>

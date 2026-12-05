@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About High Time</title>
+<link rel="stylesheet" href="./game.css">
+<main class="start-screen">
+<div class="map" id="map" role="img" aria-label="Cable car route">
+  <div class="route" aria-hidden="true"><canvas id="scenery" width="1440" height="412"></canvas>
+    <div id="lift"><canvas id="cabin" width="100" height="96"></canvas><span id="riders"></span></div>
+  </div>
+  <div class="station valley"><b>Valley</b><span class="guest-letters" id="valley-guests"></span></div>
+  <div class="station summit"><b>Summit</b><span class="guest-letters" id="summit-guests"></span></div>
+</div>
+<section class="start-ticket">
+<h1>Six guests. Two seats.</h1>
+<p>Find the fastest way to get everyone to the summit.</p>
+<div id="root"></div>
+</section></main>
+<script type="module" src="./splash.tsx"></script>
+</html>
