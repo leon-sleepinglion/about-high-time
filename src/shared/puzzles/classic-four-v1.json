@@ -1,0 +1,14 @@
+{
+  "id": "classic-four-v1",
+  "title": "Four-guest classic",
+  "heading": "Four guests. One driver.",
+  "names": ["Alice", "Bob", "Charlie", "Daisy"],
+  "times": [1, 1, 1, 1],
+  "drivers": [0],
+  "conflict": {
+    "pair": [2, 1],
+    "other": 3,
+    "guard": 0
+  },
+  "par": 7
+}

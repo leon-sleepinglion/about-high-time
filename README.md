@@ -47,3 +47,9 @@ Omit `conflict` if guests can mix freely. The example requires A whenever B and 
 Adding `"other": 3` to that conflict also requires A whenever B and D are together.
 The solver calculates the minimum independently of any supplied `par`.
 Exit codes are 0 for a solution, 1 for an unsolvable puzzle and 2 for invalid input.
+
+## Puzzle files
+
+Each playable puzzle has one JSON file in `src/shared/puzzles/`. Copy a puzzle file, give the copy a unique versioned ID, and edit its title, start heading, guest names, ride times, drivers, and pairing rule. Guest indices refer to positions in the names and times arrays. Keep one name and one time per guest.
+
+Run `npm run solve -- src/shared/puzzles/classic-four-v1.json` (substitute your new path). Set `par` to the calculated minimum. Register the file in the imports and `puzzles` array in `src/shared/rides.ts` to include it in the app build. The development selector, moderator stage list, game, server score checks and solver then use the same definition. Practice stays in the development selector. Reddit posts store only the puzzle ID. For a rule change that should apply only to new posts, create a new versioned ID.

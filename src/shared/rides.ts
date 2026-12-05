@@ -1,40 +1,20 @@
+import practice from './puzzles/practice.json' with { type: 'json' };
+import six from './puzzles/six-clock-v1.json' with { type: 'json' };
+import guide from './puzzles/six-clock-guide-v1.json' with { type: 'json' };
+import classic from './puzzles/classic-four-v1.json' with { type: 'json' };
+
 type Puzzle = {
+  id: string;
+  title: string;
+  heading: string;
+  names: string[];
   times: number[];
   drivers: number[];
-  cast: number;
-  conflict: { pair: [number, number]; other?: number; guard: number } | null;
+  conflict: { pair: number[]; other?: number; guard: number } | null;
   par: number;
 };
-export const puzzles: Puzzle[] = [
-  {
-    times: [1, 1, 1],
-    drivers: [0],
-    cast: 0,
-    conflict: { pair: [1, 2], guard: 0 },
-    par: 3,
-  },
-  {
-    times: [1, 2, 3, 4, 6, 8],
-    drivers: [0, 1, 5],
-    cast: 1,
-    conflict: null,
-    par: 24,
-  },
-];
-puzzles.push({ ...puzzles[1]!, conflict: { pair: [2, 3], guard: 0 }, par: 24 });
-puzzles.push({
-  times: [1, 1, 1, 1],
-  drivers: [0],
-  cast: 0,
-  conflict: { pair: [2, 1], other: 3, guard: 0 },
-  par: 7,
-});
-export const stageIds = [
-  'practice',
-  'six-clock-v1',
-  'six-clock-guide-v1',
-  'classic-four-v1',
-];
+export const puzzles: Puzzle[] = [practice, six, guide, classic];
+export const stageIds = puzzles.map(puzzle => puzzle.id);
 export function conflictAt(
   puzzle: Puzzle,
   stops: number[],
@@ -44,8 +24,8 @@ export function conflictAt(
   if (!puzzle.conflict || !riders.length) return '';
   const { pair, other, guard } = puzzle.conflict;
   const unsafe = (group: number[]) =>
-    group.includes(pair[0]) &&
-    (group.includes(pair[1]) ||
+    group.includes(pair[0]!) &&
+    (group.includes(pair[1]!) ||
       (other !== undefined && group.includes(other))) &&
     !group.includes(guard);
   if (unsafe(riders)) return 'car';

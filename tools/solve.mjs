@@ -6,7 +6,19 @@ function validate(puzzle) {
   if (!puzzle || typeof puzzle !== 'object' || Array.isArray(puzzle))
     throw new Error('Expected a JSON puzzle object.');
   for (const key of Object.keys(puzzle)) {
-    if (!['times', 'drivers', 'conflict', 'cast', 'par'].includes(key))
+    if (
+      ![
+        'times',
+        'drivers',
+        'conflict',
+        'cast',
+        'par',
+        'id',
+        'names',
+        'title',
+        'heading',
+      ].includes(key)
+    )
       throw new Error('Unknown puzzle field: ' + key);
   }
   const { times, drivers, conflict } = puzzle;
@@ -16,6 +28,14 @@ function validate(puzzle) {
     !times.every((t) => Number.isSafeInteger(t) && t > 0)
   )
     throw new Error('times must contain positive whole minutes.');
+  if (
+    puzzle.names !== undefined &&
+    (!Array.isArray(puzzle.names) ||
+      puzzle.names.length !== times.length ||
+      !puzzle.names.every((name) => typeof name === 'string' && name.trim()))
+  ) {
+    throw new Error('names must contain one nonempty name per guest.');
+  }
   const guest = (i) => Number.isInteger(i) && i >= 0 && i < times.length;
   if (
     !Array.isArray(drivers) ||
@@ -165,7 +185,8 @@ async function main(args) {
       ' trips)'
   );
   const guest = (i) =>
-    i < 26 ? String.fromCharCode(65 + i) : 'Guest ' + (i + 1);
+    puzzle.names?.[i] ??
+    (i < 26 ? String.fromCharCode(65 + i) : 'Guest ' + (i + 1));
   result.route.forEach(({ riders, from, cost, elapsed }, i) => {
     const direction = from === 0 ? 'Valley → Summit' : 'Summit → Valley';
     console.log(

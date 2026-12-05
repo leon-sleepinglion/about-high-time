@@ -1,0 +1,13 @@
+{
+  "id": "six-clock-guide-v1",
+  "title": "Six guests with varying times + guide",
+  "heading": "Six guests. One guide.",
+  "names": ["Alex", "Ben", "Chloe", "Dana", "Eva", "Felix"],
+  "times": [1, 2, 3, 4, 6, 8],
+  "drivers": [0, 1, 5],
+  "conflict": {
+    "pair": [2, 3],
+    "guard": 0
+  },
+  "par": 24
+}

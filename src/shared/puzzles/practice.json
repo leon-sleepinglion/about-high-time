@@ -1,0 +1,13 @@
+{
+  "id": "practice",
+  "title": "Practice",
+  "heading": "Three guests. One driver.",
+  "names": ["Alice", "Bob", "Charlie"],
+  "times": [1, 1, 1],
+  "drivers": [0],
+  "conflict": {
+    "pair": [1, 2],
+    "guard": 0
+  },
+  "par": 3
+}

@@ -1,3 +1,4 @@
+import { readdir } from 'node:fs/promises';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { puzzles, stageIds, finishScore } from '../src/shared/rides.ts';
@@ -27,4 +28,18 @@ test('supports a custom weighted puzzle without a known par', () => {
 });
 test('rejects invalid guest references', () => {
   assert.throws(() => solve({ times: [1, 2], drivers: [2] }), /drivers/);
+});
+
+test('each puzzle file has one registered ID and matching guest names', async () => {
+  const files = await readdir(
+    new URL('../src/shared/puzzles/', import.meta.url)
+  );
+  assert.deepEqual(
+    stageIds.map((id) => id + '.json').sort(),
+    files.filter((file) => file.endsWith('.json')).sort()
+  );
+  for (const puzzle of puzzles) {
+    assert.equal(puzzle.names.length, puzzle.times.length);
+    assert.ok(puzzle.heading && puzzle.title);
+  }
 });

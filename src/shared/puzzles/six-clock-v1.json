@@ -1,0 +1,10 @@
+{
+  "id": "six-clock-v1",
+  "title": "Six guests with varying times",
+  "heading": "Six guests. Two seats.",
+  "names": ["Alex", "Ben", "Chloe", "Dana", "Eva", "Felix"],
+  "times": [1, 2, 3, 4, 6, 8],
+  "drivers": [0, 1, 5],
+  "conflict": null,
+  "par": 24
+}

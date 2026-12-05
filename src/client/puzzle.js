@@ -4,19 +4,16 @@ import { context, canRunAsUser, showLoginPrompt } from '@devvit/web/client';
 import { drawMap, portrait } from './art.js';
 'use strict';
 const el=id=>document.getElementById(id);
-const nameSets=[
-  ['Alice','Bob','Charlie','Daisy','Eli','Finn'],
-  ['Alex','Ben','Chloe','Dana','Eva','Felix'],
-  ['Anna','Bea','Chris','Drew','Ella','Fred']
-];
+el('puzzle').replaceChildren(...puzzles.map((stage,index)=>new Option(stage.title,String(index))));
 const fixedIndex=stageIds.indexOf(context?.postData?.puzzleId);
 el('puzzle').hidden=fixedIndex>=0;
-const round=['practice','six','guide'].indexOf(new URLSearchParams(location.search).get('puzzle'));
-el('puzzle').value=String(fixedIndex>=0?fixedIndex:round<0?1:round);
+const query=new URLSearchParams(location.search).get('puzzle');
+const round=stageIds.indexOf(({six:'six-clock-v1',guide:'six-clock-guide-v1'})[query]??query);
+el('puzzle').value=String(fixedIndex>=0?fixedIndex:round<0?stageIds.indexOf('six-clock-v1'):round);
 let puzzle,names;
 const stations=['Valley','Summit'];
 drawMap();
-const faces=nameSets[0].map((_,i)=>portrait(i));
+const faces=Array.from({length:Math.max(...puzzles.map(stage=>stage.names.length))},(_,i)=>portrait(i));
 let stops,car,aboard,minutes,history;
 let hasBoarded=false;
 let resultId;
@@ -32,7 +29,7 @@ function resetGame(){
   el('post-score').disabled=false;
   const index=fixedIndex>=0?fixedIndex:Number(el('puzzle').value);
   puzzle=puzzles[index];
-  names=nameSets[puzzle.cast].slice(0,puzzle.times.length);
+  names=puzzle.names;
   stops=names.map(()=>0);
   el('settings').open=false;el('pace-help').open=false;hasBoarded=false;
   car=0;aboard=[];minutes=0;history=[];render();
