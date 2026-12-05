@@ -23,6 +23,7 @@ let resultId;
 const face=i=>'<img alt="" src="'+faces[i]+'">';
 function resetGame(){
   resultId=crypto.randomUUID();
+  el('personal-best').textContent='';
   el('share-form').hidden=true;
   el('open-share').hidden=false;
   el('open-share').textContent=context?.userId?'Share score':'Sign in to share';
@@ -95,6 +96,19 @@ function renderMap(arrivals){
   el('map').setAttribute('aria-label',description.join('. '));
   el('map').classList.toggle('up',car===1);
 }
+async function saveBest(){
+  if(!context?.userId)return;
+  const id=resultId;
+  try{
+    const response=await fetch('/api/personal-best',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({stageId:stageIds[puzzles.indexOf(puzzle)],moves:history.map(trip=>trip.riders)})});
+    if(!response.ok)throw new Error();
+    const {best}=await response.json();
+    if(id===resultId)el('personal-best').textContent='Personal best · '+best+' min';
+  }catch{
+    if(id===resultId)el('personal-best').textContent='Could not save your time.';
+  }
+}
 function render(message='',focusId=null,arrivals=[]){
   const won=stops.every(stop=>stop===1);
   el('game').hidden=won;el('result').hidden=!won;
@@ -108,6 +122,7 @@ function render(message='',focusId=null,arrivals=[]){
     el('score').textContent=score;
     el('finish').textContent=optimal?'Fastest route found!':'Can you find the faster route?';
     el('replay').textContent=optimal?'Ride again':'Beat '+score;
+    void saveBest();
     el('finish').focus();
     el('status').textContent=el('arrival').textContent+'. '+score+'. '+el('finish').textContent;
     return;

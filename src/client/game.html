@@ -19,7 +19,7 @@
 <section class="board"><div class="row"><h3 class="label">Cable car</h3></div><div class="seats" id="seats"></div><div class="hint" id="car-warning"></div><div class="hint" id="driver-state"></div>
 <div class="actions"><button class="action primary" id="depart"></button><button class="action" id="undo">Undo</button></div></section><p id="feedback"></p></div>
 <section class="result" id="result" hidden><small id="arrival"></small>
-  <div class="ticket-body"><span class="finish-symbol" aria-hidden="true"></span><h2 tabindex="-1" id="finish"></h2><p id="score"></p><button class="action primary" id="replay"></button>
+  <div class="ticket-body"><span class="finish-symbol" aria-hidden="true"></span><h2 tabindex="-1" id="finish"></h2><p id="score"></p><div id="personal-best" role="status"></div><button class="action primary" id="replay"></button>
     <button class="action" id="open-share">Share score</button>
     <div id="share-form" hidden><p id="share-preview" tabindex="-1"></p>
       <label for="share-note">Add a comment (optional)</label><textarea id="share-note" maxlength="400" rows="2" aria-describedby="share-destination"></textarea>

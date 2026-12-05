@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { context, reddit, redis } from '@devvit/web/server';
 import { isT1, type T3 } from '@devvit/shared-types/tid.js';
-import { finishScore } from '../../shared/rides';
+import { stageIds, finishScore } from '../../shared/rides';
 import { scoreText } from '../../shared/stages';
 
 export const scores = new Hono();
@@ -78,4 +78,27 @@ scores.post('/score-comment', async (c) => {
     expiration: new Date(Date.now() + 86400_000),
   });
   return c.json({ posted: true });
+});
+
+function personalBestKey(stageId: unknown) {
+  if (!context.userId || !context.postId || typeof stageId !== 'string' ||
+      !stageIds.includes(stageId) || (context.postData?.puzzleId && context.postData.puzzleId !== stageId)) return;
+  return ['best', context.postId, stageId, context.userId].join(':');
+}
+scores.get('/personal-best', async c => {
+  const key = personalBestKey(c.req.query('stageId'));
+  if (!key) return c.json({ error: 'Invalid player or puzzle.' }, 400);
+  const [best] = await redis.zRange(key, 0, 0);
+  return c.json({ best: best?.score ?? null });
+});
+scores.post('/personal-best', async c => {
+  const body = await c.req.json().catch(() => null);
+  const key = personalBestKey(body?.stageId);
+  const minutes = finishScore(body?.stageId, body?.moves);
+  if (!key || minutes === undefined) return c.json({ error: 'Invalid finish.' }, 400);
+  // Distinct times are distinct members, so concurrent finishes can only lower the minimum.
+  await redis.zAdd(key, { member: String(minutes), score: minutes });
+  await redis.zRemRangeByRank(key, 1, -1);
+  const [best] = await redis.zRange(key, 0, 0);
+  return c.json({ best: best?.score ?? minutes });
 });

@@ -15,3 +15,16 @@ if (root) {
     </button>
   );
 }
+
+if (context?.userId) {
+  const stageId = stage?.id ?? 'six-clock-v1';
+  void fetch('/api/personal-best?stageId=' + stageId)
+    .then(async response => response.ok ? (await response.json()).best : null)
+    .then(best => {
+      const label = document.getElementById('previous-best');
+      if (label && typeof best === 'number') {
+        label.textContent = 'Your best · ' + best + ' min';
+        label.hidden = false;
+      }
+    }).catch(() => {});
+}
