@@ -17,27 +17,29 @@
     "dir": "dist/server",
     "entry": "index.cjs"
   },
-  "permissions": { "reddit": { "enable": true, "scope": "user", "asUser": ["SUBMIT_COMMENT"] }, "redis": true },
+  "permissions": {
+    "reddit": {
+      "enable": true,
+      "scope": "user",
+      "asUser": [
+        "SUBMIT_COMMENT"
+      ]
+    },
+    "redis": true
+  },
   "menu": {
     "items": [
       {
-        "label": "Create a new post",
-        "description": "about-high-time",
+        "label": "Create puzzle post",
+        "description": "Choose an About High Time puzzle for this post.",
         "location": "subreddit",
         "forUserType": "moderator",
         "endpoint": "/internal/menu/post-create"
-      },
-      {
-        "label": "Example form",
-        "description": "Show a simple form",
-        "location": "subreddit",
-        "forUserType": "moderator",
-        "endpoint": "/internal/menu/example-form"
       }
     ]
   },
   "forms": {
-    "exampleForm": "/internal/form/example-submit"
+    "createPuzzle": "/internal/form/create-puzzle"
   },
   "triggers": {
     "onAppInstall": "/internal/triggers/on-app-install"

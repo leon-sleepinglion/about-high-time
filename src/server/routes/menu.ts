@@ -1,42 +1,19 @@
 import { Hono } from 'hono';
 import type { UiResponse } from '@devvit/web/shared';
-import { context } from '@devvit/web/server';
-import { createPost } from '../core/post';
+import { stages } from '../../shared/stages';
 
 export const menu = new Hono();
-
-menu.post('/post-create', async (c) => {
-  try {
-    const post = await createPost();
-
-    return c.json<UiResponse>(
-      {
-        navigateTo: `https://reddit.com/r/${context.subredditName}/comments/${post.id}`,
-      },
-      200
-    );
-  } catch (error) {
-    console.error(`Error creating post: ${error}`);
-    return c.json<UiResponse>(
-      {
-        showToast: 'Failed to create post',
-      },
-      400
-    );
-  }
-});
-
-menu.post('/example-form', async (c) => {
-  return c.json<UiResponse>(
-    {
-      showForm: {
-        name: 'exampleForm',
-        form: {
-          title: 'Example form',
-          fields: [{ name: 'message', label: 'Message', type: 'string' }],
-        },
-      },
+menu.post('/post-create', c => c.json<UiResponse>({
+  showForm: {
+    name: 'createPuzzle',
+    form: {
+      title: 'Create puzzle post',
+      acceptLabel: 'Create post',
+      fields: [{
+        name: 'stage', label: 'Puzzle', type: 'select', required: true,
+        options: stages.map(stage => ({ label: stage.title, value: stage.id })),
+        defaultValue: ['six-clock-v1'],
+      }],
     },
-    200
-  );
-});
+  },
+}));
