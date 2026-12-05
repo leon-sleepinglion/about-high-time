@@ -176,12 +176,12 @@ select.tag{background:var(--cream);color:var(--ink);min-height:44px;transform:no
 #platform { display:flex; align-items:center; gap:6px; }
 #platform::before { content:""; width:27px; height:18px; background:#406052; clip-path:polygon(0 15%,35% 67%,56% 67%,100% 0,100% 100%,0 100%); }
 [data-station="summit"] #platform::before { background:#405c75; clip-path:polygon(0 100%,38% 20%,49% 44%,67% 0,100% 100%); }
-#pace-help { position:relative; color:var(--muted); }
-#pace-help summary { list-style:none; cursor:pointer; font-size:.85rem; padding:4px; }
-#pace-help summary::-webkit-details-marker { display:none; }
-#pace-help p { position:absolute; z-index:3; right:0; top:100%; margin:0; width:min(15rem,75vw); padding:10px; background:var(--cream); color:var(--ink); border:1px solid var(--line); border-radius:6px; }
+#ride-time-help { position:relative; color:var(--muted); }
+#ride-time-help summary { list-style:none; cursor:pointer; font-size:.85rem; padding:4px; }
+#ride-time-help summary::-webkit-details-marker { display:none; }
+#ride-time-help p { position:absolute; z-index:3; right:0; top:100%; margin:0; width:min(15rem,75vw); padding:10px; background:var(--cream); color:var(--ink); border:1px solid var(--line); border-radius:6px; }
 #game .person-time { font-family:inherit; font-variant-numeric:tabular-nums; }
-.sets-pace .person-time { background:#ffdf9e; border-radius:4px; padding-inline:3px; }
+.sets-ride-time .person-time { background:#ffdf9e; border-radius:4px; padding-inline:3px; }
 .first-board .person::after { content:"+"; position:absolute; right:3px; top:2px; font:bold 13px/1 system-ui; color:#386555; }
 @media(prefers-reduced-motion:no-preference) {
   .first-board .person::after { animation:board-cue .9s ease-in-out 2; }
@@ -223,16 +223,16 @@ select.tag{background:var(--cream);color:var(--ink);min-height:44px;transform:no
 .start-screen { height:100dvh; }
 .start-screen .map { flex:1 1 auto; min-height:76px; }
 
-#guide-rules { margin:5px 0 0; padding:0; list-style:none; color:var(--ink); font-size:.875rem; line-height:1.3; }
-#guide-rules li { display:grid; grid-template-columns:1em 1fr; gap:4px; align-items:baseline; padding:2px 0; }
-#guide-rules li span { text-align:center; font-weight:800; }
-#guide-rules .blocked { color:var(--orange); }
+#pairing-rules { margin:5px 0 0; padding:0; list-style:none; color:var(--ink); font-size:.875rem; line-height:1.3; }
+#pairing-rules li { display:grid; grid-template-columns:1em 1fr; gap:4px; align-items:baseline; padding:2px 0; }
+#pairing-rules li span { text-align:center; font-weight:800; }
+#pairing-rules .blocked { color:var(--orange); }
 
 @media (max-width:600px) {
   .brief h2 { font-size:clamp(.875rem,4.38vw,1.2rem); }
 }
 
-#guide-rules .required-rule { font-weight:700; }
+#pairing-rules .required-rule { font-weight:700; }
 .required-seat { text-align:center; padding:4px 8px; color:#215c49; background:#e1f2e6; }
 
 #share-form { text-align:left; margin-top:12px; padding-top:8px; border-top:1px dashed currentColor; }

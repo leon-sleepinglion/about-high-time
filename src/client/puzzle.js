@@ -1,4 +1,4 @@
-import { puzzles, stageIds, violatedRules, conflictAt, finishScore } from '../shared/rides';
+import { puzzles, stageIds, violatedRules, pairingViolationAt, finishScore } from '../shared/rides';
 import { scoreText } from '../shared/stages';
 import { context, canRunAsUser, showLoginPrompt } from '@devvit/web/client';
 import { drawMap, portrait } from './art.js';
@@ -31,13 +31,13 @@ function resetGame(){
   puzzle=puzzles[index];
   names=puzzle.names;
   stops=names.map(()=>0);
-  el('settings').open=false;el('pace-help').open=false;hasBoarded=false;
+  el('settings').open=false;el('ride-time-help').open=false;hasBoarded=false;
   car=0;aboard=[];minutes=0;history=[];render();
 }
-function tripTime(){
-  return Math.max(0,...aboard.map(i=>puzzle.times[i]));
+function rideTime(){
+  return Math.max(0,...aboard.map(i=>puzzle.rideTimes[i]));
 }
-function conflictLocation(riders=aboard){return conflictAt(puzzle,stops,car,riders);}
+function pairingViolation(riders=aboard){return pairingViolationAt(puzzle,stops,car,riders);}
 function driver(riders=aboard){
   return riders.find(i=>puzzle.drivers.includes(i));
 }
@@ -45,8 +45,8 @@ function person(i,onCar){
   const b=document.createElement('button');b.className='person';b.dataset.person=i;
   const isDriver=puzzle.drivers.includes(i);
   const badge=isDriver?'<span class="driver"><span aria-hidden="true">🔑</span> Driver</span>':'';
-  b.innerHTML=face(i)+'<span class="identity">'+names[i]+badge+'</span><span class="person-time"><i class="clock" aria-hidden="true"></i>'+puzzle.times[i]+'&#8239;min</span>';
-  b.setAttribute('aria-label',(onCar?'Remove ':'Board ')+names[i]+(isDriver?', driver':'')+', '+puzzle.times[i]+' min');
+  b.innerHTML=face(i)+'<span class="identity">'+names[i]+badge+'</span><span class="person-time"><i class="clock" aria-hidden="true"></i>'+puzzle.rideTimes[i]+'&#8239;min</span>';
+  b.setAttribute('aria-label',(onCar?'Remove ':'Board ')+names[i]+(isDriver?', driver':'')+', '+puzzle.rideTimes[i]+(puzzle.rideTimes[i]===1?' minute':' minutes'));
   b.onclick=()=>{
     if(!onCar&&aboard.length===2){render('Both seats are full.',i);return}
     const start=b.querySelector('img').getBoundingClientRect();
@@ -113,19 +113,19 @@ function render(message='',focusId=null,arrivals=[]){
   const score=minutes+' min';
   el('settings').hidden=won||(fixedIndex>=0&&!history.length);
   if(won){
-    const optimal=minutes===puzzle.par;
-    el('result').dataset.outcome=optimal?'fastest':'challenge';
+    const isFastest=minutes===puzzle.fastestTime;
+    el('result').dataset.outcome=isFastest?'fastest':'challenge';
     el('arrival').textContent='Summit · '+names.length+' of '+names.length+' guests arrived';
     el('score').textContent=score;
-    el('finish').textContent=optimal?'Fastest route found!':'Can you find the faster route?';
-    el('replay').textContent=optimal?'Ride again':'Beat '+score;
+    el('finish').textContent=isFastest?'Fastest time!':'Can you beat '+score+'?';
+    el('replay').textContent=isFastest?'Ride again':'Try again';
     void saveBest();
     el('finish').focus();
     el('status').textContent=el('arrival').textContent+'. '+score+'. '+el('finish').textContent;
     return;
   }
-  const rules=puzzle.conflict;
-  el('guide-rules').hidden=!rules.length;
+  const rules=puzzle.pairingRules;
+  el('pairing-rules').hidden=!rules.length;
   el('platform').textContent=stations[car]+' platform';el('metrics').textContent=score;
   el('objective').style.visibility=history.length?'hidden':'visible';
   el('progress').hidden=!history.length;
@@ -137,7 +137,7 @@ function render(message='',focusId=null,arrivals=[]){
   const violations=violatedRules(puzzle,stops,car,aboard);
   const conflict=violations.length>0;
   el('driver-state').textContent=missing&&aboard.length&&!conflict?'× Driver needed':'';
-  const ride='Ride '+(car?'down':'up')+(aboard.length?' · '+tripTime()+' min':'');
+  const ride='Ride '+(car?'down':'up')+(aboard.length?' · '+rideTime()+' min':'');
   el('depart').disabled=missing||Boolean(conflict);
   el('depart').textContent=ride;
   el('undo').disabled=!history.length;
@@ -147,7 +147,7 @@ function render(message='',focusId=null,arrivals=[]){
     if(seat<aboard.length){
       const guest=aboard[seat];
       const tile=person(guest,true);
-      if(puzzle.times[guest]===tripTime())tile.classList.add('sets-pace');
+      if(puzzle.rideTimes[guest]===rideTime())tile.classList.add('sets-ride-time');
       el('seats').append(tile);
     }
     else{const empty=document.createElement('div');empty.className='empty';empty.innerHTML='<i class="seat-icon" aria-hidden="true"></i>'+(history.length?'':' Empty seat');empty.setAttribute('aria-label','Empty seat');el('seats').append(empty)}
@@ -157,7 +157,7 @@ function render(message='',focusId=null,arrivals=[]){
     stops.forEach((stop,i)=>{
       if(stop!==car||aboard.includes(i))return;
       const riders=[...aboard,i];
-      if(driver(riders)!==undefined&&!conflictLocation(riders))options.push(i);
+      if(driver(riders)!==undefined&&!pairingViolation(riders))options.push(i);
     });
   }
   // Preserve the puzzle when only one guest can complete the ride.
@@ -185,14 +185,14 @@ function render(message='',focusId=null,arrivals=[]){
     mark.textContent=showConflict&&active?'×':'•';
     row.classList.toggle('blocked',showConflict&&active);
     row.classList.toggle('required-rule',companionRequired&&active);
-    row.append(mark,rule.pair.map(i=>names[i]).join(' and ')+' can’t be together without '+names[rule.guard]+'.');
+    row.append(mark,rule.pair.map(i=>names[i]).join(' and ')+' can’t be together without '+names[rule.mustBeWith]+'.');
     return row;
   });
-  el('guide-rules').replaceChildren(...rows);
+  el('pairing-rules').replaceChildren(...rows);
   const platformWarnings=[],carWarnings=[];
   if(showConflict){
     for(const {rule,place} of violations){
-      const message=rule.pair.map(i=>names[i]).join(' and ')+' can’t be together '+places[place]+' without '+names[rule.guard]+'.';
+      const message=rule.pair.map(i=>names[i]).join(' and ')+' can’t be together '+places[place]+' without '+names[rule.mustBeWith]+'.';
       (place==='platform'?platformWarnings:carWarnings).push(message);
       const group=el(place==='platform'?'people':'seats');
       for(const i of rule.pair)group.querySelector('[data-person="'+i+'"]')?.classList.add('risk');
@@ -206,11 +206,11 @@ function render(message='',focusId=null,arrivals=[]){
   el('status').textContent=[message||stations[car]+' platform.',score,aboard.length?'In car: '+aboard.map(i=>names[i]).join(' and ')+'.':'Car empty.',warning,hints.length?'Board '+hints.map(i=>names[i]).join(' or ')+' to complete the ride.':'',el('driver-state').textContent,ride].filter(Boolean).join(' ');
 }
 el('depart').onclick=async ()=>{
-  if(el('game').inert||driver()===undefined||conflictLocation())return;
+  if(el('game').inert||driver()===undefined||pairingViolation())return;
   el('game').inert=true;
   el('settings').open=false;
   el('settings').inert=true;
-  el('pace-help').open=false;
+  el('ride-time-help').open=false;
   const destination=1-car;
   el('status').textContent='Riding to the '+stations[destination]+'.';
   el('map').classList.toggle('up',destination===1);
@@ -219,7 +219,7 @@ el('depart').onclick=async ()=>{
   await Promise.allSettled(travel.map(animation=>animation.finished));
   history.push({stops:[...stops],car,minutes,riders:[...aboard]});
   const arrivals=aboard;
-  minutes+=tripTime();
+  minutes+=rideTime();
   stops=locations;car=destination;aboard=[];
   el('game').inert=false;
   el('settings').inert=false;

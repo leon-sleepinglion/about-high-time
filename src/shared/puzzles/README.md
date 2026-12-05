@@ -8,14 +8,14 @@ Each JSON file defines one puzzle. Use its `id` as the filename, for example `cl
 | `title` | Puzzle name used in the moderator menu and the Reddit post title. |
 | `heading` | Short headline on the puzzle’s start screen. |
 | `names` | Guest names in board order. The first guest has index 0, the second has index 1, and so on. |
-| `times` | One positive whole number per guest, in the same order as `names`. Each ride costs the longest time among its riders, in minutes. |
+| `rideTimes` | One positive whole number per guest, in the same order as `names`. Each ride costs the longest time among its riders, in minutes. |
 | `drivers` | Indices of guests who can drive. Each ride needs at least one of them aboard. |
-| `conflict` | List of independent rules. Each applies in the car and at both stations. Use `[]` for no guide rules. |
-| `conflict[].pair` | Two distinct guest indices. The pair needs its guide whenever together. |
-| `conflict[].guard` | Guide for this pair. Each rule can have a different guide. |
-| `par` | Fastest possible total time in minutes. Use the local solver to calculate it. |
+| `pairingRules` | List of independent rules. Each applies in the car and at both stations. Use `[]` for no pairing rules. |
+| `pairingRules[].pair` | Two distinct guest indices. These two guests can be together only with the guest named by `mustBeWith`. |
+| `pairingRules[].mustBeWith` | Index of the guest who must be present when the pair is together. |
+| `fastestTime` | Fastest possible total time in minutes. Use the local solver to calculate it. |
 
-In the four-guest classic, the pairs `[1, 2]` and `[2, 3]` both have guide `0`. This means Charlie needs Alice when with Bob or Daisy. Bob and Daisy can stay together on their own. [See the puzzle file](./classic-four-v1.json).
+In the four-guest classic, the pairs `[1, 2]` and `[2, 3]` both require guest `0`. This means Charlie needs Alice when with Bob or Daisy. Bob and Daisy can stay together on their own. [See the puzzle file](./classic-four-v1.json).
 
 To check a puzzle, run the solver from the project root:
 

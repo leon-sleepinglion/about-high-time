@@ -19,7 +19,7 @@ async function scoreThread(postId: T3) {
     if (!isT1(id)) {
       const prompt = await reddit.submitComment({
         id: postId,
-        text: '🚠 Summit times | Share your finish here. Keep the route a surprise for the next player.',
+        text: '🚠 Summit times | Share your finish here. Keep the solution a surprise for the next player.',
         runAs: 'APP',
       });
       id = prompt.id;
@@ -49,7 +49,7 @@ scores.post('/score-comment', async (c) => {
     return c.json({ error: 'Invalid result.' }, 400);
   }
   const minutes = finishScore(body.stageId, body.moves);
-  if (minutes === undefined) return c.json({ error: 'Incomplete route.' }, 400);
+  if (minutes === undefined) return c.json({ error: 'Incomplete solution.' }, 400);
   const key = ['score-comment', postId, userId, body.id].join(':');
   if ((await redis.get(key)) === 'posted') return c.json({ posted: true });
   if (

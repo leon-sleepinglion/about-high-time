@@ -31,9 +31,9 @@ It is a daily logic puzzle from the [river crossing](https://en.wikipedia.org/wi
 
 | Module | Rule | Badge on the guest | Classic source |
 |---|---|---|---|
-| Conflict | A cannot be with B without their guard, at a stop or in the car | Link icon. A tap highlights the other guest. | Wolf, goat, cabbage |
+| Pairing rules | A cannot be with B without C, at a stop or in the car | Link icon. A tap highlights the other guest. | Wolf, goat, cabbage |
 | Driver | Only guests with a key can operate the car | Key | Jealous husbands |
-| Clock | Each guest has a boarding time. A trip costs the time of the slowest guest in the car. | Number | [Bridge and torch](https://en.wikipedia.org/wiki/Bridge_and_torch_problem) |
+| Ride time | Each guest has a speed they’re comfortable with. The car travels at the slower guest’s speed. | Number | [Bridge and torch](https://en.wikipedia.org/wiki/Bridge_and_torch_problem) |
 | Mid-station | A third stop with limited platform space | None (it is on the map) | Island variants |
 
 ### Not supported in the first iteration (reference only)
@@ -45,32 +45,32 @@ It is a daily logic puzzle from the [river crossing](https://en.wikipedia.org/wi
 
 ### Useful module pairs
 
-- Conflict + Clock: the fast guest is also the guard.
-- Driver + Clock: the only driver is slow.
-- Mid-station + Conflict: the middle platform is a place to isolate one guest.
+- Pairing rules + Ride time: the pair must be with the fastest guest.
+- Driver + Ride time: the only driver is slow.
+- Mid-station + Pairing rules: the middle platform is a place to isolate one guest.
 
 ## Score
 
-- One score for all days: **minutes**. Without Clock, each trip costs 1 minute, so minutes equal trips.
-- **Par** is the minimum number of minutes for the puzzle. The solver calculates it. The UI shows it as "Best".
-- Rank order: minutes against par, then mistakes, then solve time.
+- One score for all days: **minutes**. Without Ride time, each trip costs 1 minute, so minutes equal trips.
+- **Fastest time** is the minimum number of minutes for the puzzle. The solver calculates it. The finish ticket says “Fastest time!” when the player matches it.
+- Rank order: minutes against the fastest time, then mistakes, then solve time.
 
 ## Daily content
 
 | Day | Modules | Guests |
 |---|---|---|
-| Mon | Conflict | 3 |
+| Mon | Pairing rules | 3 |
 | Tue | Driver | 4 |
-| Wed | Clock | 4 |
-| Thu | Conflict + Driver | 4 to 5 |
-| Fri | Clock + one other | 5 |
+| Wed | Ride time | 4 |
+| Thu | Pairing rules + Driver | 4 to 5 |
+| Fri | Ride time + one other | 5 |
 | Sat | Mid-station + one other | 5 |
 | Sun | Three or four modules | 5 to 6 |
 
 - All players get the same puzzle on the same day.
-- Difficulty metric from the solver: par length, dead-end states, "bring a guest back" moves, number of optimal paths.
+- Difficulty metric from the solver: trips in a fastest solution, dead-end states, "bring a guest back" moves, number of fastest solutions.
 - Each shipped puzzle gets one manual playtest.
-- Replay value: after a solve above par, the end card offers "Try for best".
+- Replay value: after a finish above the fastest time, the end card offers "Try again".
 
 ## Screens
 
@@ -78,23 +78,23 @@ It is a daily logic puzzle from the [river crossing](https://en.wikipedia.org/wi
 START                  PLAY                    END (one card)
 +----------------+     +----------------+      +--------------------+
 | About High Time|     | SUMMIT  [goat] |      | #12 solved         |
-| #12, Thu       |     |    |           |      | 9 min (best 9)     |
-| Conflict+Driver|     |  [car 2]  4min |      | 0 errors, streak 5 |
+| #12, Thu       |     |    |           |      | 9 min (personal best 9)     |
+| Pairing rules+Driver|     |  [car 2]  4min |      | 0 errors, streak 5 |
 | Streak: 4      |     |    |           |      | [community chart]  |
 |                |     | VALLEY [wolf]  |      | [Comment result]   |
-|    [ Play ]    |     | [Undo] [Reset] |      | Join   Try for best|
+|    [ Play ]    |     | [Undo] [Reset] |      | Join   Try again|
 +----------------+     +----------------+      +--------------------+
 ```
 
 | Reddit tip | How we apply it |
 |---|---|
-| Intuitive onboarding | A new player gets the 3-guest Conflict puzzle first, with one caption line. Badges show the rules before a mistake. A rule break plays a short animation and the move is undone. A new module first appears alone on an easy day. |
+| Intuitive onboarding | A new player gets the 3-guest Pairing rules puzzle first, with one caption line. Badges show the rules before a mistake. A rule break plays a short animation and the move is undone. A new module first appears alone on an easy day. |
 | Visual craft | One palette (dusk mountain), one typeface, one art style. Icon and shape for each rule, never colour alone. Tap targets of 44 px minimum ([WCAG 2.5.5](https://www.w3.org/WAI/WCAG21/Understanding/target-size.html)). Text contrast of 4.5:1 minimum ([WCAG 1.4.3](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html)). |
 | Calibrated daily content | Weekly curve, solver difficulty metric, manual playtest. |
 | Focused gameplay | Start screen: name, date and number, modules of the day, streak, one Play button. In play: guests, car, minute counter, Undo, Reset. Nothing else. |
-| Clear end state | One result card. The primary action puts a result line without spoilers in the comment box. Secondary: join the subreddit, try for best. |
+| Clear end state | One result card. The primary action puts a result line without spoilers in the comment box. Secondary: join the subreddit, try again. |
 
-Result line: `About High Time #12: 9 min (best 9), 0 errors`
+Result line: `About High Time #12: 9 min (personal best 9), 0 errors`
 
 ## Reddit features
 
@@ -111,7 +111,7 @@ Devvit React starter: Devvit Web + React + Vite + Hono + Tailwind + TypeScript. 
 Go CLI (offline)                 Devvit app
 +----------------------+         +--------------------------------+
 | generate puzzle      |         | src/shared  rule engine (TS)   |
-| Dijkstra: solve, par |  JSON   | src/server  Hono, /api/*, Redis|
+| Dijkstra: solve, fastest time |  JSON   | src/server  Hono, /api/*, Redis|
 | grade difficulty     | ------> | src/client  React + Tailwind   |
 +----------------------+         +--------------------------------+
 ```
@@ -128,22 +128,7 @@ Go CLI (offline)                 Devvit app
 
 Search space: the state is the stop of each guest plus the stop of the car. With 6 guests and 3 stops that is 3^6 x 3 = 2,187 states.
 
-Puzzle format:
-
-```json
-{
-  "day": 12,
-  "stops": ["valley", "summit"],
-  "seats": 2,
-  "guests": [
-    {"id": "guide", "driver": true,  "minutes": 1},
-    {"id": "wolf",  "driver": false, "minutes": 1},
-    {"id": "goat",  "driver": false, "minutes": 1}
-  ],
-  "conflicts": [{"a": "wolf", "b": "goat", "guard": "guide"}],
-  "par": 9
-}
-```
+The [puzzle field reference](src/shared/puzzles/README.md) describes the shared JSON format.
 
 ## Decisions
 
@@ -151,7 +136,7 @@ Puzzle format:
 |---|---|
 | Name | About High Time |
 | Art | Leonardo.AI, at the end of development. Plain shapes and text labels until then. |
-| Clock theme | Boarding time |
+| Ride time theme | Guest comfort speed |
 | Player-made puzzles | Stretch goal, after the core game is stable |
 | Backend language | Node only on Devvit. Go is for the offline generator. |
 

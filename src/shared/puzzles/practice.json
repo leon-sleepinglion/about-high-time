@@ -3,13 +3,13 @@
   "title": "Practice",
   "heading": "Three guests. One driver.",
   "names": ["Alice", "Bob", "Charlie"],
-  "times": [1, 1, 1],
+  "rideTimes": [1, 1, 1],
   "drivers": [0],
-  "conflict": [
+  "pairingRules": [
     {
       "pair": [1, 2],
-      "guard": 0
+      "mustBeWith": 0
     }
   ],
-  "par": 3
+  "fastestTime": 3
 }

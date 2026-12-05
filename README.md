@@ -29,27 +29,27 @@ A starter to build web applications on Reddit's developer platform
 ## Local puzzle solver
 
 Use Node 24 or newer. Run `npm run solve -- --list` to list the built-in puzzles.
-Run `npm run solve -- classic-four-v1` to print one fastest route, including return trips.
+Run `npm run solve -- classic-four-v1` to print the fastest time and one solution, including return trips.
 
 To check a new puzzle, save JSON like this to a file and run `npm run solve -- ./puzzle.json`:
 
 ```json
 {
-  "times": [1, 2, 4, 6],
+  "rideTimes": [1, 2, 4, 6],
   "drivers": [0, 1],
-  "conflict": [{ "pair": [1, 2], "guard": 0 }]
+  "pairingRules": [{ "pair": [1, 2], "mustBeWith": 0 }]
 }
 ```
 
 Guests start in the valley. Guest indices 0, 1, 2 correspond to A, B, C on the board.
-Each ride needs a driver and holds one or two guests. Its cost is the slower guest's time.
-Use `"conflict": []` if guests can mix freely. The example requires A whenever B and C are together.
-Adding `{ "pair": [1, 3], "guard": 0 }` to the list also requires A whenever B and D are together.
-The solver calculates the minimum independently of any supplied `par`.
+Each ride needs a driver and holds one or two guests. Each guest has a speed they’re comfortable with. The car travels at the slower guest’s speed.
+Use `"pairingRules": []` if guests can mix freely. The example requires A whenever B and C are together.
+Adding `{ "pair": [1, 3], "mustBeWith": 0 }` to the list also requires A whenever B and D are together.
+The solver calculates the minimum independently of any supplied `fastestTime`.
 Exit codes are 0 for a solution, 1 for an unsolvable puzzle and 2 for invalid input.
 
 ## Puzzle files
 
-Each playable puzzle has one JSON file in `src/shared/puzzles/`. Copy a puzzle file, give the copy a unique versioned ID, and edit its title, start heading, guest names, ride times, drivers, and pairing rule. Guest indices refer to positions in the names and times arrays. Keep one name and one time per guest.
+Each playable puzzle has one JSON file in `src/shared/puzzles/`. Copy a puzzle file, give the copy a unique versioned ID, and edit its title, start heading, guest names, ride times, drivers, and pairing rule. Guest indices refer to positions in the `names` and `rideTimes` arrays. Keep one name and one time per guest.
 
-Run `npm run solve -- src/shared/puzzles/classic-four-v1.json` (substitute your new path). Set `par` to the calculated minimum. Register the file in the imports and `puzzles` array in `src/shared/rides.ts` to include it in the app build. The development selector, moderator stage list, game, server score checks and solver then use the same definition. Practice stays in the development selector. Reddit posts store only the puzzle ID. For a rule change that should apply only to new posts, create a new versioned ID.
+Run `npm run solve -- src/shared/puzzles/classic-four-v1.json` (substitute your new path). Set `fastestTime` to the calculated minimum. Register the file in the imports and `puzzles` array in `src/shared/rides.ts` to include it in the app build. The development selector, moderator stage list, game, server score checks and solver then use the same definition. Practice stays in the development selector. Reddit posts store only the puzzle ID. For a rule change that should apply only to new posts, create a new versioned ID.

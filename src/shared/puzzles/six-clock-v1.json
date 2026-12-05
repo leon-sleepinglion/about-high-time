@@ -1,10 +1,10 @@
 {
   "id": "six-clock-v1",
-  "title": "Six guests with varying times",
+  "title": "Six guests with different ride times",
   "heading": "Six guests. Two seats.",
   "names": ["Alex", "Ben", "Chloe", "Dana", "Eva", "Felix"],
-  "times": [1, 2, 3, 4, 6, 8],
+  "rideTimes": [1, 2, 3, 4, 6, 8],
   "drivers": [0, 1, 5],
-  "conflict": [],
-  "par": 24
+  "pairingRules": [],
+  "fastestTime": 24
 }

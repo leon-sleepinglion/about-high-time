@@ -1,21 +1,21 @@
 import practice from './puzzles/practice.json' with { type: 'json' };
 import six from './puzzles/six-clock-v1.json' with { type: 'json' };
-import guide from './puzzles/six-clock-guide-v1.json' with { type: 'json' };
+import withPairingRule from './puzzles/six-clock-guide-v1.json' with { type: 'json' };
 import classic from './puzzles/classic-four-v1.json' with { type: 'json' };
 
-type GuideRule = { pair: number[]; guard: number };
+type PairingRule = { pair: number[]; mustBeWith: number };
 type Place = 'car' | 'platform' | 'destination';
 type Puzzle = {
   id: string;
   title: string;
   heading: string;
   names: string[];
-  times: number[];
+  rideTimes: number[];
   drivers: number[];
-  conflict: GuideRule[];
-  par: number;
+  pairingRules: PairingRule[];
+  fastestTime: number;
 };
-export const puzzles: Puzzle[] = [practice, six, guide, classic];
+export const puzzles: Puzzle[] = [practice, six, withPairingRule, classic];
 export const stageIds = puzzles.map((puzzle) => puzzle.id);
 export function violatedRules(
   puzzle: Puzzle,
@@ -23,8 +23,8 @@ export function violatedRules(
   car: number,
   riders: number[]
 ) {
-  const violations: { rule: GuideRule; place: Place }[] = [];
-  if (!puzzle.conflict.length || !riders.length) return violations;
+  const violations: { rule: PairingRule; place: Place }[] = [];
+  if (!puzzle.pairingRules.length || !riders.length) return violations;
   const left: number[] = [],
     arriving = [...riders];
   stops.forEach((stop, i) => {
@@ -32,10 +32,10 @@ export function violatedRules(
     else if (!riders.includes(i)) left.push(i);
   });
   function check(group: number[], place: Place) {
-    for (const rule of puzzle.conflict) {
+    for (const rule of puzzle.pairingRules) {
       if (
         rule.pair.every((i) => group.includes(i)) &&
-        !group.includes(rule.guard)
+        !group.includes(rule.mustBeWith)
       )
         violations.push({ rule, place });
     }
@@ -46,7 +46,7 @@ export function violatedRules(
   return violations;
 }
 
-export function conflictAt(
+export function pairingViolationAt(
   puzzle: Puzzle,
   stops: number[],
   car: number,
@@ -59,7 +59,7 @@ export function finishScore(stageId: unknown, moves: unknown) {
   const puzzle = puzzles[stageIds.findIndex((id) => id === stageId)];
   if (!puzzle || !Array.isArray(moves) || !moves.length || moves.length > 4096)
     return;
-  const stops = puzzle.times.map(() => 0);
+  const stops = puzzle.rideTimes.map(() => 0);
   let car = 0;
   let minutes = 0;
   for (const riders of moves) {
@@ -77,10 +77,10 @@ export function finishScore(stageId: unknown, moves: unknown) {
       return;
     if (
       stops.every((stop) => stop === 1) ||
-      conflictAt(puzzle, stops, car, riders)
+      pairingViolationAt(puzzle, stops, car, riders)
     )
       return;
-    minutes += Math.max(...riders.map((i) => puzzle.times[i]!));
+    minutes += Math.max(...riders.map((i) => puzzle.rideTimes[i]!));
     car = 1 - car;
     for (const i of riders) stops[i] = car;
   }
