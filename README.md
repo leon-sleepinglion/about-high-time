@@ -4,7 +4,7 @@
 
 You’ve got a two-seat cable car and a valley full of guests. How fast can you get everyone to the summit? Choose who rides up, who stays behind, and who brings the car back down.
 
-**One JSON file defines each puzzle.** The game reads the guests, ride times, drivers, and pairing rules from [the puzzle folder](src/shared/puzzles/). Our [local solver](tools/solve.mjs) reads the very same file to check whether everyone can reach the summit. If they can, it finds the fastest time and prints the trips in order.
+**One JSON file defines each puzzle.** The game reads the guests, ride times, drivers, and pairing rules from [the puzzle folder](src/shared/puzzles/). The [local solver](tools/solve.mjs) reads the very same file to check whether everyone can reach the summit. If they can, it finds the fastest time and prints the trips in order.
 
 ## Play on Reddit
 
