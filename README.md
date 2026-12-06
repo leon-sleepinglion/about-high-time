@@ -16,6 +16,8 @@ Open a puzzle post on mobile or desktop and tap **Start puzzle**. Everyone who o
 
 ## How to play
 
+<img src="docs/images/mobile-board.png" width="412" alt="Full mobile game board. Alex and Chloe are seated for a 3-minute ride up. The other four guests wait in the valley.">
+
 ### Choose your guests
 
 <img src="docs/images/valley-platform.png" width="480" alt="The valley platform. Callout 1 marks Alex’s Driver badge. Callout 2 marks the pairing rule for Chloe and Dana.">
