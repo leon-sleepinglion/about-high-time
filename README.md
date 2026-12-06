@@ -2,6 +2,8 @@
 
 You’ve got a two-seat cable car and a valley full of guests. How fast can you get everyone to the summit? Choose who rides up, who stays behind, and who brings the car back down.
 
+**One JSON file defines each puzzle.** The game reads the guests, ride times, drivers, and pairing rules from [the puzzle folder](src/shared/puzzles/). Our [local solver](tools/solve.mjs) reads the very same file to check whether everyone can reach the summit. If they can, it finds the fastest time and prints the trips in order.
+
 ## Play on Reddit
 
 Open a puzzle post on mobile or desktop and tap **Start puzzle**. Everyone who opens that post gets the same challenge.
@@ -53,7 +55,7 @@ The local solver uses Dijkstra’s algorithm to find the fastest time and print 
 
 ```sh
 npm run solve -- --list
-npm run solve -- classic-four-v1
+npm run solve -- src/shared/puzzles/classic-four-v1.json
 npm run solve -- ./my-puzzle.json
 ```
 
