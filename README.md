@@ -16,9 +16,18 @@ Open a puzzle post on mobile or desktop and tap **Start puzzle**. Everyone who o
 
 ## How to play
 
+### Choose your guests
+
+<img src="docs/images/valley-platform.png" width="480" alt="The valley platform. Callout 1 marks Alex’s Driver badge. Callout 2 marks the pairing rule for Chloe and Dana.">
+
 1. **Board the car.** Tap a guest on the platform to fill a seat. Tap a seated guest to put them back. The car holds one or two guests. At least one rider must have the **🔑 Driver** badge.
-2. **Check the ride time.** Each guest has a speed they’re comfortable with. The car travels at the slower guest’s speed. Alex takes 1 minute and Eva takes 6. Together, they take 6 minutes. The **Ride** button shows the cost before you leave.
-3. **Check who will be together.** Each pairing rule applies in the car and at both stations. If a trip would leave Chloe and Dana together in the valley without Alex, the car stays put. You can change your riders before spending any minutes.
+2. **Check who will be together.** Each pairing rule applies in the car and at both stations. If a trip would leave Chloe and Dana together in the valley without Alex, the car stays put. You can change your riders before spending any minutes.
+
+### Take a ride
+
+<img src="docs/images/cable-car.png" width="480" alt="Alex and Chloe in the cable car. Callout 3 marks Chloe’s 3-minute ride time. Callout 4 marks the Ride up button showing 3 min.">
+
+3. **Check the ride time.** Each guest has a speed they’re comfortable with. The car travels at the slower guest’s speed. Here, Alex takes 1 minute and Chloe takes 3. Together, they take 3 minutes. The **Ride** button shows the cost before you leave.
 4. **Ride up, then plan the return.** Tap **Ride up** to reach the summit. If someone is still in the valley, choose a driver at the summit and tap **Ride down**. Return trips count toward your time too. The letters on the mountain map show where each guest is.
 5. **Try a different move.** During play, **Undo** restores the previous station and minute count. To start over after a trip, open **••• → Restart puzzle**.
 
