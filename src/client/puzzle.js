@@ -1,3 +1,4 @@
+import { playCue, setSoundEnabled, soundEnabled } from './sound.js';
 import { puzzles, stageIds, violatedRules, pairingViolationAt, finishScore } from '../shared/rides';
 import { scoreText } from '../shared/stages';
 import { context, canRunAsUser, showLoginPrompt } from '@devvit/web/client';
@@ -5,6 +6,16 @@ import { drawMap } from './art.js';
 'use strict';
 const el=id=>document.getElementById(id);
 el('puzzle').replaceChildren(...puzzles.map((stage,index)=>new Option(stage.title,String(index))));
+function updateSoundButton(){
+  el('sound').textContent=soundEnabled()?'Sound on':'Sound off';
+  el('sound').setAttribute('aria-pressed',String(soundEnabled()));
+}
+el('sound').onclick=()=>{
+  setSoundEnabled(!soundEnabled());
+  updateSoundButton();
+  if(soundEnabled())playCue('board');
+};
+updateSoundButton();
 const fixedIndex=stageIds.indexOf(context?.postData?.puzzleId);
 el('puzzle').hidden=fixedIndex>=0;
 const query=new URLSearchParams(location.search).get('puzzle');
@@ -49,6 +60,7 @@ function person(i,onCar){
   b.onclick=()=>{
     if(!onCar&&aboard.length===2){render('Both seats are full.',i);return}
     const start=b.querySelector('img').getBoundingClientRect();
+    playCue(onCar?'unboard':'board');
     hasBoarded=true;
     aboard=onCar?aboard.filter(n=>n!==i):[...aboard,i];render('',i);
     const target=document.querySelector('[data-person="'+i+'"] img');
@@ -110,7 +122,7 @@ function render(message='',focusId=null,arrivals=[]){
   el('game').hidden=won;el('result').hidden=!won;
   renderMap(arrivals);
   const score=minutes+' min';
-  el('settings').hidden=won||(fixedIndex>=0&&!history.length);
+  el('settings').hidden=won;
   if(won){
     const isFastest=minutes===puzzle.fastestTime;
     el('result').dataset.outcome=isFastest?'fastest':'challenge';
@@ -214,8 +226,11 @@ el('depart').onclick=async ()=>{
   el('status').textContent='Riding to the '+stations[destination]+'.';
   el('map').classList.toggle('up',destination===1);
   const travel=el('lift').getAnimations();
+  const travelSeconds=Math.max(0,...travel.map(animation=>Number(animation.effect.getComputedTiming().endTime)))/1000;
+  if(travelSeconds>0)playCue('depart',travelSeconds);
   const locations=stops.map((stop,i)=>aboard.includes(i)?destination:stop);
   await Promise.allSettled(travel.map(animation=>animation.finished));
+  playCue('arrive');
   history.push({stops:[...stops],car,minutes,riders:[...aboard]});
   const arrivals=aboard;
   minutes+=rideTime();

@@ -33,6 +33,8 @@ Open a puzzle post on mobile or desktop and tap **Start puzzle**. Everyone who o
 4. **Ride up, then plan the return.** Tap **Ride up** to reach the summit. If someone is still in the valley, choose a driver at the summit and tap **Ride down**. Return trips count toward your time too. The letters on the mountain map show where each guest is.
 5. **Try a different move.** During play, **Undo** restores the previous station and minute count. To start over after a trip, open **••• → Restart puzzle**.
 
+Use **••• → Sound on/off** to toggle boarding and cable car sounds. The game remembers your choice on this browser.
+
 You finish when every guest is at the summit. Take as long as you like to think. Your score counts the minutes spent riding.
 
 ## Replay and share
