@@ -230,7 +230,7 @@ el('depart').onclick=async ()=>{
   if(travelSeconds>0)playCue('depart',travelSeconds);
   const locations=stops.map((stop,i)=>aboard.includes(i)?destination:stop);
   await Promise.allSettled(travel.map(animation=>animation.finished));
-  playCue('arrive');
+  playCue(locations.every(stop=>stop===1)?'summit':'arrive');
   history.push({stops:[...stops],car,minutes,riders:[...aboard]});
   const arrivals=aboard;
   minutes+=rideTime();

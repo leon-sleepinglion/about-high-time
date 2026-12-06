@@ -21,13 +21,19 @@ export function playCue(cue, travelSeconds = 0) {
     if (audio.state !== 'running') void audio.resume().catch(() => {});
     const now = audio.currentTime;
     if (cue === 'board' || cue === 'unboard') {
-      tone(now, cue === 'board' ? 490 : 340, 180, 0.045, 0.055);
+      tone(now, cue === 'board' ? 490 : 340, 180, 0.055, 0.082);
     } else if (cue === 'depart') {
-      tone(now, 310, 95, 0.075, 0.065);
-      if (travelSeconds > 0.1) roll(now + 0.06, travelSeconds - 0.06);
-    } else if (cue === 'arrive') {
-      tone(now, 830, 826, 0.24, 0.035);
-      tone(now, 1245, 1240, 0.15, 0.014);
+      slideDoor(now, false);
+      if (travelSeconds > 0.20) roll(now + 0.18, travelSeconds - 0.18);
+    } else if (cue === 'arrive' || cue === 'summit') {
+      slideDoor(now, true);
+      if (cue === 'summit') {
+        tone(now + 0.24, 523, 523, 0.16, 0.085);
+        tone(now + 0.37, 659, 659, 0.17, 0.08);
+        tone(now + 0.51, 784, 784, 0.35, 0.075);
+      } else {
+        tone(now + 0.20, 830, 826, 0.25, 0.055);
+      }
     }
   } catch { /* Audio is optional in embedded browsers. */ }
 }
@@ -54,10 +60,32 @@ function roll(start, duration) {
     const t = i / audio.sampleRate;
     rumble = 0.95 * rumble + 0.05 * (Math.random() * 2 - 1);
     const pulse = 0.7 + 0.3 * Math.cos(2 * Math.PI * 14 * t);
-    samples[i] = rumble * pulse * 0.18 * Math.min(1, t / 0.03, (duration - t) / 0.08);
+    samples[i] = rumble * pulse * 0.27 * Math.min(1, t / 0.03, (duration - t) / 0.08);
   }
   const source = audio.createBufferSource();
   source.buffer = buffer;
   source.connect(audio.destination);
   source.start(start);
+}
+
+// A sliding rail rises as the door opens and falls into a latch as it closes.
+function slideDoor(start, opening) {
+  const duration = opening ? 0.22 : 0.16;
+  const buffer = audio.createBuffer(1, Math.ceil(audio.sampleRate * duration), audio.sampleRate);
+  const samples = buffer.getChannelData(0);
+  for (let i = 0; i < samples.length; i++) {
+    const progress = i / samples.length;
+    samples[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * progress) * 0.24;
+  }
+  const rail = audio.createBiquadFilter();
+  rail.type = 'bandpass';
+  rail.Q.value = 1.2;
+  rail.frequency.setValueAtTime(opening ? 550 : 1750, start);
+  rail.frequency.exponentialRampToValueAtTime(opening ? 1900 : 480, start + duration);
+  const slide = audio.createBufferSource();
+  slide.buffer = buffer;
+  slide.connect(rail).connect(audio.destination);
+  slide.start(start);
+  const latch = opening ? start : start + duration;
+  tone(latch, opening ? 620 : 340, opening ? 350 : 115, 0.055, 0.11);
 }
