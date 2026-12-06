@@ -1,5 +1,7 @@
 # About High Time
 
+<img src="docs/images/mobile-board.png" width="412">
+
 You’ve got a two-seat cable car and a valley full of guests. How fast can you get everyone to the summit? Choose who rides up, who stays behind, and who brings the car back down.
 
 **One JSON file defines each puzzle.** The game reads the guests, ride times, drivers, and pairing rules from [the puzzle folder](src/shared/puzzles/). Our [local solver](tools/solve.mjs) reads the very same file to check whether everyone can reach the summit. If they can, it finds the fastest time and prints the trips in order.
@@ -15,8 +17,6 @@ Open a puzzle post on mobile or desktop and tap **Start puzzle**. Everyone who o
 | [Six guests + pairing rule](https://www.reddit.com/r/about_high_time_dev/comments/1ydaen4/about_high_time_six_guests_with_varying_times/) | The same six guests have one extra rule. Chloe and Dana can’t be together without Alex. |
 
 ## How to play
-
-<img src="docs/images/mobile-board.png" width="412" alt="Full mobile game board. Alex and Chloe are seated for a 3-minute ride up. The other four guests wait in the valley.">
 
 ### Choose your guests
 
