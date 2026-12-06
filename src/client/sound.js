@@ -21,7 +21,7 @@ export function playCue(cue, travelSeconds = 0) {
     if (audio.state !== 'running') void audio.resume().catch(() => {});
     const now = audio.currentTime;
     if (cue === 'board' || cue === 'unboard') {
-      tone(now, cue === 'board' ? 490 : 340, 180, 0.055, 0.082);
+      tone(now, cue === 'board' ? 490 : 340, 180, 0.055, 0.10);
     } else if (cue === 'depart') {
       slideDoor(now, false);
       if (travelSeconds > 0.20) roll(now + 0.18, travelSeconds - 0.18);

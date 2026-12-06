@@ -147,7 +147,8 @@ select.tag{background:var(--cream);color:var(--ink);min-height:44px;transform:no
 }
 
 #settings { position:absolute; z-index:3; left:6px; top:3px; }
-#settings summary { display:grid; place-items:center; width:44px; height:44px; list-style:none; cursor:pointer; color:var(--ink); background:#fffaf0ef; border:1px solid var(--ink); border-radius:50%; }
+#settings summary { display:grid; place-items:center; width:44px; height:44px; list-style:none; cursor:pointer; }
+#settings summary span { display:grid; place-items:center; width:32px; height:24px; border-radius:4px; color:#fff9ea; background:#203941; font:700 13px/1 ui-monospace,monospace; }
 #settings summary::-webkit-details-marker { display:none; }
 .options { display:grid; gap:4px; padding:6px; border:1px solid var(--ink); background:var(--cream); border-radius:6px; }
 .options select { position:static; max-width:none; }

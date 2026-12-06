@@ -4,7 +4,7 @@
 <title>About High Time · Practice lift</title>
 <link rel="stylesheet" href="./game.css">
 <main class="play-screen">
-<div class="route-panel"><details id="settings"><summary aria-label="Game options">•••</summary><div class="options"><select id="puzzle" class="tag" aria-label="Choose practice puzzle"></select><button type="button" class="action" id="sound" aria-label="Sound effects" aria-pressed="true">Sound on</button><button id="reset" class="action">Restart puzzle</button></div></details>
+<div class="route-panel"><details id="settings"><summary aria-label="Game options"><span aria-hidden="true">•••</span></summary><div class="options"><select id="puzzle" class="tag" aria-label="Choose practice puzzle"></select><button type="button" class="action" id="sound" aria-label="Sound effects" aria-pressed="true">Sound on</button><button id="reset" class="action">Restart puzzle</button></div></details>
 <div class="map" id="map" role="img" aria-label="Cable car route">
   <div class="route" aria-hidden="true"><canvas id="scenery" width="1440" height="412"></canvas>
     <div id="lift"><canvas id="cabin" width="100" height="96"></canvas><span id="riders"></span></div>
@@ -15,7 +15,7 @@
 <section class="controls">
 <div id="game"><div class="brief"><h2 class="goal"><span id="objective">Get everyone up in the shortest time.</span><span id="progress" hidden></span></h2><span class="metrics" id="metrics"></span></div>
 <ul id="pairing-rules" aria-label="Pairing rules" hidden></ul>
-<section class="board" id="platform-board"><div class="row"><h3 class="label" id="platform"></h3><details id="ride-time-help"><summary aria-label="How ride time works"><i class="clock" aria-hidden="true"></i> Ride time ⓘ</summary><p>Each guest has a speed they’re comfortable with. The car travels at the slower guest’s speed. Alex takes 1 minute and Eva takes 6. Together, they take 6 minutes.</p></details></div><div class="people" id="people"></div><div class="hint" id="platform-warning"></div></section>
+<section class="board" id="platform-board"><div class="row"><h3 class="label" id="platform"></h3><details id="ride-time-help"><summary aria-label="How ride time works"><i class="clock" aria-hidden="true"></i> Ride time ⓘ</summary><p>The car travels at a speed both guests are comfortable with. For example, if A takes 1 minute and B takes 6, they ride together in 6 minutes.</p></details></div><div class="people" id="people"></div><div class="hint" id="platform-warning"></div></section>
 <section class="board"><div class="row"><h3 class="label">Cable car</h3></div><div class="seats" id="seats"></div><div class="hint" id="car-warning"></div><div class="hint" id="driver-state"></div>
 <div class="actions"><button class="action primary" id="depart"></button><button class="action" id="undo">Undo</button></div></section><p id="feedback"></p></div>
 <section class="result" id="result" hidden><small id="arrival"></small>
